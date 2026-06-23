@@ -1,0 +1,46 @@
+{
+  "provider": "aws",
+  "name": "sample-web-stack",
+  "resources": [
+    {
+      "id": "s3-assets",
+      "service": "s3",
+      "name": "public-assets",
+      "region": "us-east-1",
+      "config": {
+        "acl": "public-read",
+        "encryption_at_rest": false
+      },
+      "tags": {
+        "data_classification": "sensitive"
+      }
+    },
+    {
+      "id": "rds-prod",
+      "service": "rds",
+      "name": "prod-db",
+      "region": "us-east-1",
+      "config": {
+        "multi_az": false,
+        "backup_retention_days": 0,
+        "encrypted": true
+      },
+      "tags": {
+        "owner": "db-team",
+        "environment": "prod"
+      }
+    },
+    {
+      "id": "ec2-analytics",
+      "service": "ec2",
+      "name": "analytics-1",
+      "region": "us-east-1",
+      "config": {
+        "instance_type": "m5.4xlarge",
+        "state": "running",
+        "avg_cpu_utilization": 2.0
+      },
+      "tags": {}
+    }
+  ]
+}

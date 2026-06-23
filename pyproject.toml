@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-infra-perf-security-audit"
+version = "0.1.0"
+description = "Well-Architected-grounded audit of AWS/Azure/GCP infra for performance, security and cost."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Cloud Audit Team"}
+]
+keywords = ["cloud", "aws", "azure", "gcp", "security", "cost", "well-architected", "cis"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: System :: Systems Administration",
+]
+
+[project.optional-dependencies]
+crawl = ["crawl4ai"]
+dev = ["pytest", "mypy", "ruff"]
+
+[project.scripts]
+cloud-audit = "tools.harness:main"
+cloud-knowledge-update = "tools.knowledge_updater:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tools*"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+ignore_missing_imports = true
